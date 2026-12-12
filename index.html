@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSChecker — проверка на читы Minecraft</title>
+<meta name="claude:search" content="Сайт программы SSChecker для проверки игроков Minecraft на читы. Космический дизайн со звёздным небом, орбитальным радаром и демонстрацией сканирования, описание проверок, шаги и частые вопросы.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a24;--panel:#15133a;--text:#e8ecff;--mute:#a7a9d0;--violet:#8b6cff;--cyan:#5ce1e6;--amber:#ffb84d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Onest,system-ui,sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main,nav,footer{max-width:1040px;margin:auto;padding:20px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:var(--text)}nav b,h1,h2,h3{font-family:Unbounded,system-ui,sans-serif}
+nav a{margin-left:18px;text-decoration:none}
+h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.1;margin-bottom:18px}
+h2{font-size:1.6rem;margin-bottom:22px}h3{font-size:1rem;font-weight:500}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:center;padding:40px 0}
+p{color:var(--mute)}
+button{font:600 1rem Onest,sans-serif;border:0;border-radius:40px;padding:13px 26px;margin-top:24px;cursor:pointer;background:var(--violet);color:#0b0a24}
+button:disabled{opacity:.6;cursor:wait}
+.btn{display:inline-block;font-weight:600;border-radius:40px;padding:13px 26px;margin-top:24px;background:var(--violet);color:#0b0a24;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.radar{position:relative;width:min(100%,360px);aspect-ratio:1;margin:auto;border-radius:50%;border:1px solid var(--violet);background:radial-gradient(circle,#2a1f6b,transparent 70%)}
+.radar i{position:absolute;border:1px dashed #8b6cff66;border-radius:50%;inset:17%}
+.radar i+i{inset:33%}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#5ce1e666,transparent 25%);opacity:0}
+.scan .sweep{opacity:1;animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.planet{position:absolute;inset:42%;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 40px var(--violet)}
+#log{list-style:none;min-height:120px;margin-top:18px;text-align:center}
+.warn{color:var(--amber)}
+section{padding:48px 0}
+.list div{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 30px;padding:18px 0;border-top:1px solid #8b6cff55}
+ol{padding-left:22px}li{margin-bottom:10px}
+details{background:var(--panel);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+footer{color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.scan .sweep{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><b>SSChecker</b><span><a href="#checks">Проверки</a><a href="#how">Как работает</a><a href="#download">Скачать</a></span></nav>
+<main>
+<div class="hero">
+ <div>
+  <h1>SSChecker видит читы из космоса</h1>
+  <p>Программа для проверки игроков Minecraft на запрещённые клиенты и моды. Для администраторов и модераторов серверов.</p>
+  <button id="run">Запустить демо-скан</button>
+ </div>
+ <div>
+  <div class="radar" id="radar"><i></i><i></i><div class="sweep"></div><div class="planet"></div></div>
+  <ul id="log" aria-live="polite"><li>Это демонстрация: ваш компьютер не сканируется.</li></ul>
+ </div>
+</div>
+<section id="checks" class="list">
+ <h2>Что проверяет</h2>
+ <div><h3>Моды и версии</h3><p>Ищет известные чит-клиенты и подозрительные файлы в папках игры.</p></div>
+ <div><h3>Запущенные процессы</h3><p>Замечает инжекторы и автокликеры, работающие во время проверки.</p></div>
+ <div><h3>Следы удаления</h3><p>Показывает недавно удалённые или переименованные файлы.</p></div>
+</section>
+<section id="how">
+ <h2>Как проходит проверка</h2>
+ <ol><li>Модератор просит игрока скачать SSChecker.</li><li>Игрок запускает программу и даёт согласие на сканирование.</li><li>Модератор изучает отчёт и принимает решение.</li></ol>
+</section>
+<section id="download">
+ <h2>Скачать SSChecker</h2>
+ <p>Версия для Windows.</p>
+ <a class="btn" href="https://www.dropbox.com/scl/fi/d4kbv9rynyw55cc303556/SSChecker.exe?rlkey=5joi0cz6p0e4mcp3q4zooxk0x&amp;st=0p90w3lc&amp;dl=1" target="_blank" rel="noopener">Скачать SSChecker.exe</a>
+</section>
+<section>
+ <h2>Частые вопросы</h2>
+ <details><summary>Забанит ли программа сама?</summary><p>Нет. Отчёт только помогает модератору, решение принимает человек.</p></details>
+ <details><summary>Может ли быть ложное срабатывание?</summary><p>Да, поэтому каждую находку нужно перепроверять вручную.</p></details>
+</section>
+</main>
+<footer>SSChecker не связан с Mojang и Microsoft.</footer>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');
+function sky(){c.width=innerWidth;c.height=innerHeight;for(let i=0;i<220;i++){x.fillStyle=i%9?'#e8ecff99':'#5ce1e6';x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*1.3,0,7);x.fill()}}
+sky();addEventListener('resize',sky);
+const run=document.getElementById('run'),log=document.getElementById('log'),radar=document.getElementById('radar');
+run.onclick=()=>{run.disabled=true;radar.classList.add('scan');log.innerHTML='';
+ ['Проверяю папку mods…','Проверяю процессы…','Проверяю удалённые файлы…','Демо: найден example-cheat.jar'].forEach((t,i)=>setTimeout(()=>{const l=document.createElement('li');l.textContent=t;if(i==3){l.className='warn';radar.classList.remove('scan');run.disabled=false;run.textContent='Повторить демо-скан'}log.append(l)},i*900+200))};
+</script>
+</body>
+</html>
